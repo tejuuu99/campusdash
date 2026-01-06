@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusDash – Student Dashboard</title>
+  <style>
+    :root {
+      --accent: #4f46e5;
+      --bg: #f9fafb;
+      --text: #111827;
+      --muted: #6b7280;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 90px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .quote {
+      margin-top: 20px;
+      font-style: italic;
+      color: #374151;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .card h3 { margin-bottom: 10px; }
+
+    /* Tools */
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.9; }
+
+    .result {
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CampusDash</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#tools">Student Tools</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home / Landing -->
+  <section id="home" class="hero">
+    <h1>Your Campus. One Dashboard.</h1>
+    <p>A simple, fast, student‑friendly space to manage daily campus problems — without clutter, without logins.</p>
+    <div class="quote">“Study smart. Track less. Stress less.”</div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools">
+    <h2>Student Tools</h2>
+    <div class="grid">
+
+      <!-- Expense Splitter -->
+      <div class="card">
+        <h3>Expense Splitter</h3>
+        <p>Split total expense equally.</p>
+        <input type="number" id="totalExpense" placeholder="Total amount" />
+        <input type="number" id="peopleCount" placeholder="Number of people" />
+        <button onclick="splitExpense()">Calculate</button>
+        <div class="result" id="expenseResult"></div>
+      </div>
+
+      <!-- Attendance Calculator -->
+      <div class="card">
+        <h3>Attendance Calculator</h3>
+        <p>Check your attendance percentage.</p>
+        <input type="number" id="classesAttended" placeholder="Classes attended" />
+        <input type="number" id="totalClasses" placeholder="Total classes" />
+        <button onclick="calculateAttendance()">Calculate</button>
+        <div class="result" id="attendanceResult"></div>
+      </div>
+
+      <!-- Quick Calculator -->
+      <div class="card">
+        <h3>Quick Calculator</h3>
+        <p>Simple calculator for quick math.</p>
+        <input type="text" id="calcInput" placeholder="Example: 12*4+6" />
+        <button onclick="runCalc()">Calculate</button>
+        <div class="result" id="calcResult"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section id="notes">
+    <h2>Notes & Resources</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Semester Notes</h3>
+        <p>Central place for subject‑wise notes (PDFs, links, docs).</p>
+      </div>
+      <div class="card">
+        <h3>Exam Prep</h3>
+        <p>Previous papers, important questions, revision sheets.</p>
+      </div>
+      <div class="card">
+        <h3>Useful Links</h3>
+        <p>College portals, LMS, coding platforms, references.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>Why CampusDash?</h2>
+    <div class="grid">
+      <div class="card">
+        <p>
+          CampusDash exists to solve everyday student problems in one clean dashboard — attendance confusion, expense tracking, quick calculations, and easy access to notes.
+        </p>
+        <p style="margin-top:10px;">
+          Built for students who want speed, simplicity, and zero distractions.
+        </p>
+        <p style="margin-top:10px;">
+          <strong>Future features:</strong> timetable planner, GPA calculator, reminders, offline notes, and personalization.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 CampusDash · Built by a student, for students
+  </footer>
+
+  <script>
+    function splitExpense() {
+      const total = Number(document.getElementById('totalExpense').value);
+      const people = Number(document.getElementById('peopleCount').value);
+      if (total > 0 && people > 0) {
+        document.getElementById('expenseResult').textContent = `Each pays ₹${(total / people).toFixed(2)}`;
+      }
+    }
+
+    function calculateAttendance() {
+      const attended = Number(document.getElementById('classesAttended').value);
+      const total = Number(document.getElementById('totalClasses').value);
+      if (total > 0) {
+        const percent = ((attended / total) * 100).toFixed(2);
+        document.getElementById('attendanceResult').textContent = `Attendance: ${percent}%`;
+      }
+    }
+
+    function runCalc() {
+      try {
+        const result = eval(document.getElementById('calcInput').value);
+        document.getElementById('calcResult').textContent = `Result: ${result}`;
+      } catch {
+        document.getElementById('calcResult').textContent = 'Invalid expression';
+      }
+    }
+  </script>
+
+</body>
+</html>
